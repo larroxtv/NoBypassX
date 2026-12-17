@@ -1,47 +1,53 @@
-# NoBypassX 🛑
-NoBypassX is an anti-swear plugin, where you can customize all the words and commands that are being filtered. 🧹
+# NoBypassX
 
-## Commands ⌨️
-- `/nobypass` | `/nobypassx`
+An anti-swear plugin for Spigot and Paper. You decide which words are blocked, and what happens when a player uses one.
 
-## Usage 🔨
-The plugin generates a config file where you can input your blocked words. The plugin only checks if a chat message or a command contains a word that is blocked in the config.
+It checks chat messages and commands for any word on your list. On a match it can send the player a message, run a command (for example `warn`), or both.
 
-## Example/default config 📝
-```yml
-# Response by message
-### Placeholders for messages:
-# - %player% - the name of the player that send the message/command
-# - %adress% - the adress of the player that send the message/command
-# - %displayname% - the displayname of the player that send the message/command (Set by EssentialsX or the most Nickname plugins)
-# - %level% - the level of the player
-# - %ping% - the ping of the player
+NoBypassX is a fork and continuation of [NoBypass](https://github.com/Infinity470/NoBypass), which was archived by its author.
+
+## Install
+
+1. Put the `.jar` in your server's `plugins` folder.
+2. Restart the server. A `config.yml` is generated.
+3. Add your words to the `words` list and run `/nobypass` to reload.
+
+## Commands
+
+| Command | Description | Permission |
+|:--------|:------------|:----------:|
+| `/nobypass`, `/nobypassx` | Reload the config | `nobypass.reload` |
+
+## Configuration
+
+```yaml
+# Reply to the player
 messageEnable: false
 message: "Please don't use inappropriate word"
 command-message: "Please don't use inappropriate word in commands"
 
-# Response by command
-
-## Placeholders for command:
-# - %player% - the name of the player that send the message/command
-
+# Run a command on the server
 commandEnable: false
 command: "warn %player% inappropriate word"
 
-# Word list
+# Blocked words
 words:
   - word
   - word
-  - word
-  - word
 ```
-The placeholders are values of the player (idk why u need adress, but its there)
 
-## Permissions 📌
-**there a no permissions.**
+Placeholders for `message` and `command-message`:
 
-## Help / Issues 🚨
-If you have any troubles with the plugin, feel free to open an issue
+| Placeholder | Value |
+|:------------|:------|
+| `%player%` | Name of the player |
+| `%adress%` | Address of the player (the spelling is the plugin's own) |
+| `%displayname%` | Display name, as set by EssentialsX or a nickname plugin |
+| `%level%` | Level of the player |
+| `%ping%` | Ping of the player |
 
-## License & repo 📃
-This repo is a fork, continue and improvement of [NoBypass](https://github.com/Infinity470/NoBypass) which was archived by the creator.
+`command` only supports `%player%`.
+
+## Issues
+
+Problems or questions: [open an issue](https://github.com/larroxtv/NoBypassX/issues).
